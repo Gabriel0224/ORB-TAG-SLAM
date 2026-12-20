@@ -1,0 +1,113 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters
+#--------------------------------------------------------------------------------------------
+File.version: "1.0"
+
+Camera.type: "PinHole"
+
+Camera1.fx: 890.411425235498
+Camera1.fy: 890.810117057357
+Camera1.cx: 657.108258094892
+Camera1.cy: 393.148975376875
+
+Camera1.k1: 0.0
+Camera1.k2: 0.0
+Camera1.p1: 0.0
+Camera1.p2: 0.0
+
+Camera.fps: 10
+# OpenCV decodes color JPEGs in BGR order.
+Camera.RGB: 0
+Camera.width: 1280
+Camera.height: 720
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+ORBextractor.nFeatures: 3000
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.1
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 1.0
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.15
+Viewer.CameraLineWidth: 2.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -10.0
+Viewer.ViewpointZ: -0.1
+Viewer.ViewpointF: 2000.0
+
+# Play every frame by default. Positive start/end values are 1-based and inclusive.
+Paths.Vocabulary: Vocabulary/ORBvoc.txt
+Paths.Sequence: /path/to/image_sequence
+Paths.TagInfoCsv: /path/to/surveyed_tags.csv
+Paths.Output: OUT
+Paths.StartFrame: 0
+Paths.EndFrame: -1
+
+Viewer.Enable: 0
+Playback.Realtime: 1
+Playback.Speed: 1.0
+loopClosing: 0
+
+# The survey table lists each tag's corners starting at the bottom left.
+Tag.CorrectionSystem.Enable: 1
+Tag.ObservationPlaneOnly.Enable: 1
+Tag.FirstTagENUInit.Enable: 1
+Tag.CornerOrder: "bl_br_tr_tl"
+Tag.FirstTagENUInit.ApplyToActiveMap: 1
+Tag.PostInitExtensions.Enable: 1
+
+# Keep first-tag initialization in control until the metric map is ready.
+Tag.MultiInit.MinDistinctTags: 999
+Tag.MultiInit.MinKeyframes: 999
+Tag.MultiInit.MinTriangulatedCorners: 999
+Tag.MultiInit.MinObservationsPerCorner: 2
+Tag.MultiInit.MinRayBaselineSlam: 0.10
+Tag.MultiInit.MaxTriangulationRmsePx: 5.0
+Tag.MultiInit.MaxAcceptedRMSEM: 2.0
+Tag.MultiInit.MaxRMSEGrowthFactor: 1.5
+
+# Local tag bundle adjustment
+Tag.LocalBA.MaxCenterShiftM: 1.5
+Tag.LocalBA.MaxRotationDeltaDeg: 8.0
+Tag.LocalBA.MinInlierRatio: 0.7
+Tag.LocalBA.MaxInitialRMSEPx: 300.0
+Tag.LocalBA.MaxFinalRMSEPx: 5.0
+Tag.LocalBA.RelativePoseWeight: 10000.0
+Tag.LocalBA.MinProjectedDetectedEdgeRatio: 0.5
+Tag.LocalBA.MaxProjectedDetectedEdgeRatio: 2.0
+Tag.LocalBA.MaxAdjustKeyFrames: 12
+Tag.LocalBA.MaxFrameGap: 120
+Tag.LocalBA.FallbackKeyFrameGap: 24
+
+# Use surveyed corners without a camera height prior.
+Tag.HeightConstraint.Enable: 0
+
+# Observation and keyframe selection
+Tag.ForceKeyFrame.Enable: 0
+Tag.ForceKeyFrame.MinMeanEdgePx: 0.0
+Tag.ForceKeyFrame.MinSegmentObservations: 5
+Tag.ForceKeyFrame.MinFrameGap: 1
+Tag.Visibility.EndAfterMissedFrames: 10
+
+# Dual-anchor correction and online map updates
+Tag.SegmentRanging.UseVisualRotation: 1
+Tag.SegmentAnchor.UseTagOrientation: 0
+Tag.SegmentCorrection.ForceDualAnchorFromThirdTag.Enable: 1
+Tag.SegmentCorrection.LoopEdgeConstraints.Enable: 0
+Tag.OnlineMapUpdate.Enable: 1
+Tag.Sim3Window.Variant: 1
+Tag.Sim3Window.CornerSeed: "range_shared_init"
+
+# Write the per-frame status and first reported pose.
+Trial.Record.Enable: 1

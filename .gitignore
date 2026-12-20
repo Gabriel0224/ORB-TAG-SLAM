@@ -1,0 +1,77 @@
+# CMake, local build trees and generated dependencies
+build/
+build_tag/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+CMakeLists.txt.user
+CMakeLists_modified.txt
+lib/
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+/Thirdparty/g2o/config.h
+/Vocabulary/ORBvoc.txt
+
+# CMake writes extensionless executables alongside the examples.
+/Examples/*/*
+!/Examples/*/*/
+!/Examples/*/*.*
+
+# Unpacked overlays, source images and local sequences
+/overlays/
+/tagged/
+/tagged-*/
+/data/
+/datasets/
+/sequences/
+image_[0-3]/
+times.txt
+calib.txt
+tags_local.csv
+*.bag
+
+# Runs, trajectories and local measurements
+/OUT/
+# Timestamped mono_tag runs with a custom output root also contain local paths.
+[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9]*/
+/output/
+/log_change/
+*.log
+*.csv
+*.osa
+*Trajectory*.txt
+kf_*.txt
+f_*.txt
+*Stats.txt
+ExecMean.txt
+SessionInfo.txt
+Results_Euroc.txt
+Table_Euroc
+Table_TUMVI_rooms/
+my_settings.txt
+
+# Workstation files and credentials
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.key
+
+# Only the release overlay and bundled vocabulary belong in Git.
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+!/Vocabulary/ORBvoc.txt.tar.gz
+!/KITTI-Tag-Overlays/KITTI-Tag-Overlays.zip

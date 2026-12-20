@@ -1,0 +1,86 @@
+%YAML:1.0
+---
+# Static preset for mono_tag --kitti. The runner appends P2 intrinsics,
+# image dimensions, frame count and paths in each run directory.
+Dataset.Format: "kitti"
+File.version: "1.0"
+Camera.type: "PinHole"
+Camera1.k1: 0.0
+Camera1.k2: 0.0
+Camera1.p1: 0.0
+Camera1.p2: 0.0
+Camera.fps: 10
+Camera.RGB: 0
+
+ORBextractor.nFeatures: 3000
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+Viewer.KeyFrameSize: 0.1
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 1.0
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.15
+Viewer.CameraLineWidth: 2.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -10.0
+Viewer.ViewpointZ: -0.1
+Viewer.ViewpointF: 2000.0
+
+Paths.StartFrame: 0
+Viewer.Enable: 0
+Playback.Realtime: 1
+Playback.Speed: 1.0
+loopClosing: 0
+
+Tag.CorrectionSystem.Enable: 1
+Tag.ObservationPlaneOnly.Enable: 1
+Tag.Dictionary: "tag36h11"
+Tag.FirstTagENUInit.Enable: 1
+# The CSV numbers corners clockwise from the top left.
+Tag.CornerOrder: "tl_tr_br_bl"
+Tag.FirstTagENUInit.ApplyToActiveMap: 1
+Tag.PostInitExtensions.Enable: 1
+Tag.BestFitCorrection.Enable: 0
+Tag.MultiInit.MinDistinctTags: 999
+Tag.MultiInit.MinKeyframes: 999
+Tag.MultiInit.MinTriangulatedCorners: 999
+Tag.MultiInit.MinObservationsPerCorner: 2
+Tag.MultiInit.MinRayBaselineSlam: 0.1
+Tag.MultiInit.MaxTriangulationRmsePx: 5.0
+Tag.MultiInit.MaxAcceptedRMSEM: 2.0
+Tag.MultiInit.MaxRMSEGrowthFactor: 1.5
+
+Tag.LocalBA.MaxCenterShiftM: 1.5
+Tag.LocalBA.MaxRotationDeltaDeg: 8.0
+Tag.LocalBA.MinInlierRatio: 0.7
+Tag.LocalBA.MaxInitialRMSEPx: 300.0
+Tag.LocalBA.MaxFinalRMSEPx: 5.0
+Tag.LocalBA.RelativePoseWeight: 10000.0
+Tag.LocalBA.MinProjectedDetectedEdgeRatio: 0.5
+Tag.LocalBA.MaxProjectedDetectedEdgeRatio: 2.0
+Tag.LocalBA.MaxAdjustKeyFrames: 12
+Tag.LocalBA.MaxFrameGap: 120
+Tag.LocalBA.FallbackKeyFrameGap: 24
+
+# The simulated road can differ in height from the tag base.
+Tag.HeightConstraint.Enable: 0
+Tag.ForceKeyFrame.Enable: 1
+Tag.ForceKeyFrame.MinMeanEdgePx: 0.0
+Tag.ForceKeyFrame.MinSegmentObservations: 5
+Tag.ForceKeyFrame.MinFrameGap: 1
+Tag.SegmentAnchor.UseTagOrientation: 0
+
+Tag.SegmentCorrection.ForceDualAnchorFromThirdTag.Enable: 1
+Tag.SegmentCorrection.LoopEdgeConstraints.Enable: 0
+Tag.SegmentCorrection.TrajectoryOnly.Enable: 0
+
+Tag.Visibility.EndAfterMissedFrames: 10
+Tag.OnlineMapUpdate.Enable: 1
+Tag.SegmentRanging.UseVisualRotation: 1
+Tag.Sim3Window.Variant: 1
+Tag.Sim3Window.CornerSeed: "range_shared_init"
+Tag.Sim3Window.VerifyDisabledPath: 0
+Trial.Record.Enable: 1
