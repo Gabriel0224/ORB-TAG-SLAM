@@ -216,17 +216,6 @@ Window SolveWindow(const Problem& native,bool* stop,std::ostream& audit) {
         audit<<std::setprecision(17)<<"[SharedWindowPosition] kf="<<v.id<<" gradient="<<fit.gradient
              <<" before_cost="<<fit.before_cost<<" after_cost="<<fit.after_cost<<'\n';
     }
-    for(bool left:{true,false}) {
-        if(left&&!native.span.first)continue;
-        std::vector<SurveyView> visit;
-        for(const auto& v:native.survey)if(v.left==left)visit.push_back(v);
-        const auto fit=Fit(visit,observed);
-        for(const auto& v:visit)observed[v.id]=Apply(observed.at(v.id),fit);
-        const Eigen::AngleAxisd aa(fit.world_change);
-        audit<<std::setprecision(17)<<"[SharedWindowRotation] left="<<left<<" bearings="<<fit.bearings
-             <<" before_cost="<<fit.before_cost<<" after_cost="<<fit.after_cost
-             <<" rotation_deg="<<aa.angle()*180/std::acos(-1.0)<<'\n';
-    }
     // Estimate the outgoing map scale from camera motion across all right-tag
     // views with equal weight. Update only the Sim3 scale so the fitted camera
     // centers and rotations stay fixed.

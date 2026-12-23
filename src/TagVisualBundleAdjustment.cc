@@ -143,9 +143,14 @@ static std::unique_ptr<Input> Read(const TagSegmentTransactionPlan& plan, Map* m
     std::map<unsigned long,KeyFrame*> frames;
     std::map<unsigned long,MapPoint*> points;
     std::map<unsigned long,std::vector<MapPoint*>> slots;
+    // Only the committed BA read has an eligibility snapshot. Keep the
+    // earlier CorrectLoop-style selection and publication unchanged.
+    const bool omit_prefix=eligibility && plan.event_policy=="first_extended_segment";
     for(auto* frame:access.KeyFrames(map)) {
         if(!frame || access.Bad(frame) || access.Owner(frame)!=map ||
             (scope.scope_known && !scope.camera_scope.count(frame->mnId))) continue;
+        // Only cameras in frames contribute feature observations below.
+        if(omit_prefix && frame->mnId<left.start_kf_id) continue;
         const auto id=frame->mnId;frames.emplace(id,frame);
         InputCamera camera;
         camera.target={access.Pose(frame).cast<double>(),frame->mpCamera,
@@ -616,6 +621,15 @@ bool WriteBack(const TagSegmentTransactionPlan& plan, Map* map,
         if(!parent || !members.count(parent))queue.push_back(k);
     }
     std::unordered_set<KeyFrame*> visited;
+    // Use the live pre-write transform for the same left boundary as
+    // JointTagWindow::Publication. The BA update is rigid (no new scale).
+    const bool first=plan.event_policy=="first_extended_segment";
+    const auto head=plan.first_observation_span.start_kf_id;
+    Sophus::SE3f head_before_inverse,head_after;
+    if(first) {
+        head_before_inverse=access.SourcePose(frames.at(head)).inverse();
+        head_after=solved.cameras.at(head).cast<float>();
+    }
     size_t propagated_cameras=0;
     for(size_t index=0;index<queue.size();++index) {
         auto* k=queue[index];
@@ -623,7 +637,11 @@ bool WriteBack(const TagSegmentTransactionPlan& plan, Map* map,
         const auto before=access.SourcePose(k);
         auto after=before;
         const auto camera=prepared.graph.cameras.find(k->mnId);
-        if(camera!=prepared.graph.cameras.end()) {
+        if(first && k->mnId<head) {
+            // The prefix includes the root, which has no parent to follow.
+            after=before*head_before_inverse*head_after;
+            ++propagated_cameras;
+        } else if(camera!=prepared.graph.cameras.end()) {
             // Native GBA publishes its captured fixed estimates as well.
             // "Fixed" constrains optimization; it does not select a newer,
             // incompatible live estimate as the result of this numerical task.
