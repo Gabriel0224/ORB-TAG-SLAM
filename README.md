@@ -15,7 +15,7 @@ The paper reports the RMSE of the final absolute trajectory error (ATE) over fiv
 | Final trajectory error | ORB-Tag-SLAM | ORB-SLAM3 |
 | --- | ---: | ---: |
 | KITTI with simulated tags · 3D mean over 10 sequences | **1.68 m** | 12.23 m |
-| Vehicle route (2.43 km, six tags) · horizontal mean ± SD | **2.13 ± 0.03 m** | 6.12 ± 0.57 m |
+| Vehicle route (2.43 km, six tags) · mean ± SD | **2.13 ± 0.03 m** | 6.12 ± 0.57 m |
 
 ## Run KITTI Odometry
 
