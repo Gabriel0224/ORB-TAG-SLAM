@@ -244,7 +244,7 @@ bool BuildSim3TrialPlan(const TagSegmentOptimizer::Input& input, Map* map,
               << " lambda_post=" << lambda_post << " vertex_right_scale=" << 1/lambda_post
               << " position_information=" << problem.position_information
               << " height_sigma=" << problem.height_sigma << " twist_gauge=" << problem.twist_gauge
-              << " method=" << (input.joint_corner_seed=="range_shared_init" ? "four_corner_position_and_shared_rotation" :
+              << " method=" << (input.joint_corner_seed=="range_shared_init" ? "four_corner_position_with_fixed_slam_rotation" :
                                   (input.joint_corner_seed=="range_only" ? "fixed_rotation_four_corner_range" :
                                    (joint ? "joint_survey_corners" : (strict ? "V2_mid_only":(geometry_only ? "geometry_only":"experimental")))))
               << " production_seed=" << (guarded ? "geometric":"pre_correction")

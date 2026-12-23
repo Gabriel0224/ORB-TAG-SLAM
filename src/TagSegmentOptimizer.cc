@@ -5099,7 +5099,7 @@ bool JointCornerJob::Solve(bool* stop)
             <<" seed_gradient="<<fitted.selected.audit.normalized_gradient
             <<" seed_difference_m="<<fitted.seed_difference_m
             <<" solve_s="<<fitted.raw.elapsed_s+fitted.selected.elapsed_s
-            <<" boundary_rotation_source="<<(seed=="range_shared_init" ? "four_corner_position_then_common_rotation" : "visual_and_existing_baseline_transform")<<std::endl;
+            <<" boundary_rotation_source="<<(seed=="range_shared_init" ? "pre_correction_slam_rotation" : "visual_and_existing_baseline_transform")<<std::endl;
         if(!fitted.accepted)return false;
         Dump(problem,plan.trial_audit_directory+"/range_accepted_"+std::to_string(plan_id)+".txt");
         AppendSolverAudit(plan.trial_audit_directory,plan_id,0,0,fitted.raw);
